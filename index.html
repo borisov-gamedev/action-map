@@ -6,14 +6,24 @@
   <title>Карта выхода в действие: от усталости и саботажа к естественной продуктивности</title>
   <style>
     :root {
-      --bg: #191919;
-      --text: rgba(255, 255, 255, 0.81);
-      --text-strong: rgba(255, 255, 255, 0.94);
-      --text-muted: rgba(255, 255, 255, 0.65);
-      --heading: #ffffff;
-      --border: rgba(255, 255, 255, 0.12);
-      --quote-bar: rgba(255, 255, 255, 0.85);
-      --link-underline: rgba(255, 255, 255, 0.35);
+      --bg: #161618;
+      --surface: #202024;
+      --surface-soft: #1b1b1f;
+      --border: #303036;
+      --border-hover: #42424c;
+      --heading: #f5f5f7;
+      --text: #d4d4da;
+      --muted: #8e8e96;
+
+      --red: #f43f5e;
+      --pink: #ec4899;
+      --orange: #f59e0b;
+      --purple: #a855f7;
+      --indigo: #6366f1;
+      --sky: #38bdf8;
+      --blue: #3b82f6;
+      --teal: #2dd4bf;
+      --green: #22c55e;
     }
 
     * {
@@ -30,8 +40,11 @@
       margin: 0;
       padding: 0;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 420px at 50% -80px, rgba(45, 212, 191, 0.07), transparent 70%),
+        radial-gradient(ellipse 60% 360px at 85% 40px, rgba(168, 85, 247, 0.05), transparent 70%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
       font-size: 16px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
@@ -39,87 +52,71 @@
     }
 
     .page {
-      max-width: 720px;
+      max-width: 820px;
       margin: 0 auto;
-      padding: 64px 28px 96px;
+      padding: 56px 24px 96px;
     }
 
+    /* Typography */
     h1 {
-      margin: 0 0 24px;
+      margin: 0 0 14px;
       font-size: 40px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
       color: var(--heading);
     }
 
     h2 {
-      margin: 44px 0 22px;
-      font-size: 25px;
-      font-weight: 500;
-      line-height: 1.3;
-      color: rgba(255, 255, 255, 0.92);
-      scroll-margin-top: 32px;
+      margin: 12px 0 24px;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--heading);
+      scroll-margin-top: 28px;
     }
 
     h3 {
-      margin: 34px 0 12px;
+      margin: 0 0 10px;
       font-size: 20px;
+      font-weight: 650;
+      line-height: 1.32;
+      color: var(--heading);
+      scroll-margin-top: 28px;
+    }
+
+    h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.35;
-      color: var(--text-strong);
-      scroll-margin-top: 32px;
+      color: var(--heading);
     }
 
     p {
       margin: 0 0 14px;
     }
 
+    p:last-child {
+      margin-bottom: 0;
+    }
+
     strong {
       font-weight: 600;
-      color: var(--text-strong);
+      color: var(--heading);
     }
 
     em {
       font-style: italic;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    ul, ol {
-      margin: 0 0 18px;
-      padding-left: 24px;
-    }
-
-    li {
-      margin-bottom: 8px;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    hr {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 40px 0;
-    }
-
-    blockquote {
-      margin: 18px 0 28px;
-      padding: 2px 0 2px 16px;
-      border-left: 3px solid var(--quote-bar);
-      color: var(--text);
-    }
-
-    blockquote p {
-      margin: 0;
+      color: #c2c2cc;
     }
 
     a {
-      color: var(--text-strong);
+      color: var(--heading);
       text-decoration: none;
-      border-bottom: 1px solid var(--link-underline);
-      transition: border-color 0.15s ease, color 0.15s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
     a:hover {
@@ -127,221 +124,1520 @@
       border-bottom-color: #ffffff;
     }
 
+    .subtitle {
+      margin: 0 0 28px;
+      font-size: 19px;
+      color: #a9a9b3;
+      font-weight: 400;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #232329;
+      border: 1px solid #35353e;
+      color: #c7c7d1;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid #28282f;
+      margin: 56px 0;
+    }
+
+    .step-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* Hero card with Maslow Pyramid */
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      background: linear-gradient(180deg, #212126 0%, #1c1c20 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 48px;
+    }
+
+    .pyramid-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pyramid-svg {
+      width: 100%;
+      max-width: 310px;
+      height: auto;
+      overflow: visible;
+    }
+
+    /* How to use: 3-node horizontal flow */
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: start;
+      gap: 10px;
+      margin: 24px 0 28px;
+      padding: 20px 18px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .flow-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e5e5eb;
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08), 0 0 18px rgba(255, 255, 255, 0.25);
+    }
+
+    .flow-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+      line-height: 1.3;
+    }
+
+    .flow-arrow {
+      color: #6b6b76;
+      font-size: 20px;
+      line-height: 18px;
+      user-select: none;
+    }
+
+    .num-card {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .big-num {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: #9a9aa6;
+      text-align: center;
+    }
+
+    /* Diagnostic cards */
+    .diag-card {
+      padding: 22px 24px;
+    }
+
+    .diag-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
     .maslow-note {
+      font-size: 14px;
+      color: var(--muted);
       margin-bottom: 12px;
-      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .start-callout {
+      margin-top: 16px;
+      padding: 8px 0 8px 14px;
+      border-left: 3px solid var(--accent, #ffffff);
+      font-size: 15px;
+      color: var(--heading);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 70%);
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* Step headers with illustration */
+    .step-hero-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    /* Action cards with icon */
+    .item-card {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .item-card.accent-left {
+      border-left-width: 3px;
+      border-left-color: var(--accent, var(--border));
+    }
+
+    /* Rest vs Leisure comparison */
+    .compare-vs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin: 24px 0 28px;
+      padding: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .vs-box {
+      padding: 18px 16px;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vs-box.leisure {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-left: 3px solid var(--red);
+    }
+
+    .vs-box.rest {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-left: 3px solid var(--green);
+    }
+
+    .vs-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    .vs-box.leisure .vs-title { color: #fb7185; }
+    .vs-box.rest .vs-title { color: #4ade80; }
+
+    .vs-sub {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .vs-symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 4px;
+    }
+
+    /* Gears & Steps visual grid */
+    .visual-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .visual-panel {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .visual-caption {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--heading);
+      line-height: 1.35;
+    }
+
+    .visual-caption.muted {
+      color: #a9a9b3;
+      font-weight: 500;
+    }
+
+    /* Triangle Subpersonality Diagram (Step 3) */
+    .tri-diagram {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 20px;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tri-node {
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .tri-node-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 3px;
+    }
+
+    .tri-node-sub {
+      font-size: 13px;
+      color: #b5b5c0;
+      line-height: 1.35;
+    }
+
+    .tri-adult {
+      width: 100%;
+      max-width: 310px;
+      background: rgba(45, 212, 191, 0.1);
+      border: 1.5px solid var(--teal);
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.14);
+    }
+
+    .tri-connectors {
+      width: 100%;
+      max-width: 420px;
+      height: 44px;
+      display: block;
+    }
+
+    .tri-bottom {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .tri-critic {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1.5px solid var(--red);
+      box-shadow: 0 0 22px rgba(244, 63, 94, 0.12);
+    }
+
+    .tri-slacker {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1.5px solid var(--blue);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.12);
+    }
+
+    .tri-swap {
+      color: var(--muted);
+      font-size: 22px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Highlight quote box */
+    .quote-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid #e4e4ec;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 20px 0 24px;
+    }
+
+    /* Order strip (Step 4) */
+    .order-strip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .order-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Boredom compass dashboard */
+    .dashboard-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .dashboard-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+    }
+
+    .dot-row {
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 8px;
     }
 
     .transition-note {
       margin-top: 18px;
-      color: rgba(255, 255, 255, 0.74);
+      font-size: 15px;
+      color: #a4a4b0;
+      font-style: italic;
+    }
+
+    /* Final Cheat Sheet */
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 22px 0 28px;
+    }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .badge-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .b1 { background: #e11d48; }
+    .b2 { background: #db2777; }
+    .b3 { background: #9333ea; }
+    .b4 { background: #4f46e5; }
+    .b5 { background: #0284c7; }
+    .b6 { background: #0d9488; }
+
+    /* Final bookmark card */
+    .save-card {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(168, 85, 247, 0.08));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      margin-top: 28px;
     }
 
     .back-to-top {
-      margin-top: 44px;
+      margin-top: 32px;
+      text-align: center;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .back-to-top a {
-      color: var(--text-muted);
-      border-bottom-color: rgba(255, 255, 255, 0.2);
+      color: var(--muted);
+      border-bottom-color: rgba(255, 255, 255, 0.18);
     }
 
     .back-to-top a:hover {
-      color: var(--text-strong);
-      border-bottom-color: var(--text-strong);
+      color: var(--heading);
+      border-bottom-color: var(--heading);
     }
 
-    @media (max-width: 600px) {
+    /* Mobile adjustments */
+    @media (max-width: 680px) {
       .page {
-        padding: 36px 18px 64px;
+        padding: 36px 16px 72px;
       }
 
       h1 {
-        font-size: 30px;
+        font-size: 29px;
       }
 
       h2 {
-        font-size: 22px;
+        font-size: 23px;
       }
 
       h3 {
         font-size: 18px;
       }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .step-hero-row {
+        grid-template-columns: 1fr;
+      }
+
+      .step-hero-art {
+        order: -1;
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .compare-vs {
+        grid-template-columns: 1fr;
+      }
+
+      .vs-symbol {
+        padding: 2px 0;
+      }
+
+      .visual-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .tri-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .tri-connectors {
+        display: none;
+      }
+
+      .tri-adult {
+        margin-bottom: 12px;
+      }
+
+      .flow-diagram {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .flow-arrow {
+        transform: rotate(90deg);
+        text-align: center;
+      }
+
+      .card {
+        padding: 18px 18px;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Общие векторные примитивы (идеально симметричная 8-зубая шестерёнка) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="clean-gear" d="M-3.8,-18.1 L-3.5,-24.8 L3.5,-24.8 L3.8,-18.1 L10.1,-15.5 L15.0,-20.0 L20.0,-15.0 L15.5,-10.1 L18.1,-3.8 L24.8,-3.5 L24.8,3.5 L18.1,3.8 L15.5,10.1 L20.0,15.0 L15.0,20.0 L10.1,15.5 L3.8,18.1 L3.5,24.8 L-3.5,24.8 L-3.8,18.1 L-10.1,15.5 L-15.0,20.0 L-20.0,15.0 L-15.5,10.1 L-18.1,3.8 L-24.8,3.5 L-24.8,-3.5 L-18.1,-3.8 L-15.5,-10.1 L-20.0,-15.0 L-15.0,-20.0 L-10.1,-15.5 Z"/>
+    </defs>
+  </svg>
+
   <main class="page" id="top">
+
+    <!-- HERO / ОБЛОЖКА -->
+    <span class="tag">Пошаговая система по пирамиде Маслоу</span>
     <h1>Карта выхода в действие: от усталости и саботажа к естественной продуктивности</h1>
+    <p class="subtitle">Руководство, как выйти в устойчивое действие снизу вверх - без насилия над собой</p>
 
-    <p>Большинство советов по продуктивности не работают по одной причине: они пытаются заставить вас бежать марафон, пока у вас сломана нога. Сила воли - конечный и ненадёжный ресурс. Устойчивое действие рождается не из насилия над собой, а из правильной последовательности шагов - снизу вверх, по логике пирамиды потребностей Абрахама Маслоу. Невозможно с энтузиазмом покорять вершины самореализации, пока не закрыты базовые этажи: биология, безопасность и внутреннее спокойствие.</p>
+    <section class="hero-card">
+      <div>
+        <p>Большинство советов по продуктивности не работают по одной причине: они пытаются заставить вас бежать марафон, пока у вас сломана нога.</p>
+        <p>Сила воли - конечный и ненадёжный ресурс. Устойчивое действие рождается не из насилия над собой, а из правильной последовательности шагов - снизу вверх, по логике пирамиды потребностей Абрахама Маслоу.</p>
+        <p>Невозможно с энтузиазмом покорять вершины самореализации, пока не закрыты базовые этажи: биология, безопасность и внутреннее спокойствие.</p>
+      </div>
 
-    <h3>Как пользоваться этим руководством</h3>
-    <ol>
-      <li>Начните читать <strong><a href="#part-1">Часть 1 (Диагностика)</a></strong> сверху вниз - с Уровня 1.</li>
-      <li>Остановитесь на уровне, в котором вы узнаете своё текущее состояние. Даже если пункты ниже тоже про вас, начинать нужно всегда с самого нижнего «просевшего» этажа.</li>
-      <li>Перейдите к <strong><a href="#part-2">соответствующему Шагу в Части 2 (Дорожная карта)</a></strong> и двигайтесь от него последовательно до самого конца. Каждый шаг естественно открывает дверь к следующему.</li>
-    </ol>
+      <!-- Плавная 6-уровневая неоновая пирамида Маслоу (SVG) -->
+      <div class="pyramid-wrap" aria-label="Пирамида потребностей от Физиологии к Действию и Идее">
+        <svg class="pyramid-svg" viewBox="0 -42 320 306" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 6. Идея (мятный бирюзовый) -->
+          <polygon points="160,-32 188.2,20 131.8,20" fill="rgba(45,212,191,0.16)" stroke="#2dd4bf" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(45,212,191,0.45));"/>
+          <g stroke="#f5f5f7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M160,-7 A5,5 0 0,0 155,-2 C155,1 157,3 158,5 V7 H162 V5 C163,3 165,1 165,-2 A5,5 0 0,0 160,-7 Z"/>
+            <path d="M158,9 H162"/>
+            <path d="M159.5,11 H160.5"/>
+          </g>
 
-    <hr>
+          <!-- 5. Действие (небесно-голубой) -->
+          <polygon points="127.5,28 192.5,28 212,64 108,64" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(56,189,248,0.42));"/>
+          <text x="160" y="51" text-anchor="middle" fill="#f5f5f7" font-size="12.5" font-weight="600" font-family="inherit">Действие</text>
 
-    <h2 id="part-1">ЧАСТЬ 1. ДИАГНОСТИКА: найдите свою точку старта</h2>
+          <!-- 4. Смысл (индиго) -->
+          <polygon points="103.7,72 216.3,72 238,112 82,112" fill="rgba(99,102,241,0.16)" stroke="#6366f1" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(99,102,241,0.42));"/>
+          <text x="160" y="97" text-anchor="middle" fill="#f5f5f7" font-size="13" font-weight="600" font-family="inherit">Смысл</text>
 
-    <h3>Уровень 1. «Севшая батарейка» (Физическое истощение)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: физиологические потребности.</em></p>
-    <p>Вы просыпаетесь уже уставшим. Спите урывками, живёте на кофе, сладком и перекусах, в голове постоянный «туман», тело ощущается тяжёлым, а мелкие трудности вызывают вспышки раздражения. Даже после выходных или отпуска чувство бодрости не возвращается.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-1">Шагу 1</a></strong>.</p>
-    </blockquote>
+          <!-- 3. Принятие (фиолетовый) -->
+          <polygon points="77.7,120 242.3,120 264,160 56,160" fill="rgba(168,85,247,0.16)" stroke="#a855f7" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(168,85,247,0.42));"/>
+          <text x="160" y="145" text-anchor="middle" fill="#f5f5f7" font-size="13" font-weight="600" font-family="inherit">Принятие</text>
 
-    <h3>Уровень 2. «Режим тревоги и перегруза» (Эмоциональное и умственное выгорание)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: потребность в безопасности и стабильности.</em></p>
-    <p>Физически силы вроде есть, но внутри не утихает фоновая тревога, давление дедлайнов, обязательств или общения с людьми. Уведомления и чужие просьбы вызывают глухую ярость. На простейшие задачи уходит полдня, новая информация «не лезет в голову». Вечером вы пытаетесь разгрузиться в ленте коротких видео, играх или с алкоголем, но наутро чувствуете себя ещё более разбитым.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-2">Шагу 2</a></strong>.</p>
-    </blockquote>
+          <!-- 2. Безопасность (розово-пурпурный) -->
+          <polygon points="51.7,168 268.3,168 290,208 30,208" fill="rgba(236,72,153,0.16)" stroke="#ec4899" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(236,72,153,0.42));"/>
+          <text x="160" y="193" text-anchor="middle" fill="#f5f5f7" font-size="13" font-weight="600" font-family="inherit">Безопасность</text>
 
-    <h3>Уровень 3. «Внутренняя война» (Эмоциональный саботаж и страхи)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: принадлежность, принятие и самооценка.</em></p>
-    <p>Вы выспались и относительно спокойны, но при одной мысли о важном деле внутри возникает отталкивающее сопротивление. Вы вините себя за «лень», часами обдумываете, <em>«как начать идеально и правильно»</em>, боитесь ошибиться или показаться некомпетентным. Либо тонете в сладких фантазиях о будущем успехе, либо бесконечно суетитесь по мелким делам, избегая главного. А если всё же что-то сделали - тут же обесцениваете результат мыслью <em>«давно пора было»</em>.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-3">Шагу 3</a></strong>.</p>
-    </blockquote>
+          <!-- 1. Физиология (кораллово-красный) -->
+          <polygon points="25.7,216 294.3,216 316,256 4,256" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="1.8" stroke-linejoin="round" style="filter: drop-shadow(0 0 8px rgba(244,63,94,0.42));"/>
+          <text x="160" y="241" text-anchor="middle" fill="#f5f5f7" font-size="13" font-weight="600" font-family="inherit">Физиология</text>
+        </svg>
+      </div>
+    </section>
 
-    <h3>Уровень 4. «Ловушка дофамина и розовых очков» (Потеря вкуса к реальности)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: переход от защиты к осознанному выбору.</em></p>
-    <p>Вы не боитесь задач, но реальная работа или учёба кажутся невыносимо пресными на фоне быстрых удовольствий (соцсетей, сериалов, игр). Вам кажется, что «своё дело» должно дарить вечный драйв, а рутина воспринимается как каторга, через которую нужно продраться, чтобы «заработать» право на отдых. Есть ощущение, что настоящая жизнь начнётся когда-то потом - когда вы достигнете большой цели.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-4">Шагу 4</a></strong>.</p>
-    </blockquote>
+    <!-- КАК ПОЛЬЗОВАТЬСЯ -->
+    <section>
+      <h2>Как пользоваться этим руководством</h2>
 
-    <h3>Уровень 5. «Паралич масштаба и скука» (Срыв старта или потеря интереса)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: познание и развитие.</em></p>
-    <p>Вы трезво смотрите на мир и готовы трудиться, но масштаб цели (освоить профессию, выучить язык, сдать 50 билетов) кажется неподъёмной горой и отбивает желание браться за неё. Или другой вариант: вы бодро стартуете на первом запале, но через пару недель накатывает тяжёлая скука, и рука сама тянется к телефону.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-5">Шагу 5</a></strong>.</p>
-    </blockquote>
+      <div class="flow-diagram">
+        <div class="flow-node">
+          <div class="flow-dot"></div>
+          <div class="flow-label">1. Диагностика</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <div class="flow-dot"></div>
+          <div class="flow-label">2. Ваш этаж</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <div class="flow-dot"></div>
+          <div class="flow-label">3. Дорожная карта до конца</div>
+        </div>
+      </div>
 
-    <h3>Уровень 6. «Холостой разгон» (Усилий много, результата мало)</h3>
-    <p class="maslow-note"><em>Этаж пирамиды Маслоу: самореализация и мастерство.</em></p>
-    <p>Вы уже стабильно учитесь или работаете, иногда по многу часов в день, но отдача слабая: выученное выветривается через пару дней, фокус быстро рассыпается, а движение вперёд держится на натужной дисциплине, а не на лёгком интересе и системе.</p>
-    <blockquote>
-      <p><strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-6">Шагу 6</a></strong>.</p>
-    </blockquote>
+      <div class="card num-card">
+        <div class="big-num">1</div>
+        <p>Начните читать <strong><a href="#part-1">Часть 1 (Диагностика)</a></strong> сверху вниз - с Уровня 1.</p>
+      </div>
+      <div class="card num-card">
+        <div class="big-num">2</div>
+        <p>Остановитесь на уровне, в котором вы узнаете своё текущее состояние. Даже если пункты ниже тоже про вас, начинать нужно всегда с самого нижнего «просевшего» этажа.</p>
+      </div>
+      <div class="card num-card">
+        <div class="big-num">3</div>
+        <p>Перейдите к <strong><a href="#part-2">соответствующему Шагу в Части 2 (Дорожная карта)</a></strong> и двигайтесь от него последовательно до самого конца. Каждый шаг естественно открывает дверь к следующему.</p>
+      </div>
+    </section>
 
-    <hr>
+    <hr class="section-divider">
 
-    <h2 id="part-2">ЧАСТЬ 2. ДОРОЖНАЯ КАРТА: путь от выживания к лёгкому действию</h2>
+    <!-- ЧАСТЬ 1. ДИАГНОСТИКА -->
+    <section id="part-1">
+      <span class="tag">Часть 1. Диагностика</span>
+      <h2>Найдите свою точку старта</h2>
 
-    <h3 id="step-1">Шаг 1. Почините биологический фундамент</h3>
-    <p>Прежде чем требовать от себя подвигов, примите простой факт: человек бессилен против биологии. Префронтальная кора мозга - наш «командный центр», отвечающий за внимание, планирование и самоконтроль, - крайне прожорлива к ресурсам и первой отключается при нехватке сна и переутомлении. Пока тело истощено, пытаться раскачать мотивацию бесполезно.</p>
-    <p><strong>Что делать прямо сейчас:</strong></p>
-    <ul>
-      <li><strong>Верните нормальный сон.</strong> Сон - это не «потерянное время», а главный этап восстановления и перезаписи информации в долговременную память. Пока вы спите по 4-5 часов, любая учёба и работа идут впустую.</li>
-      <li><strong>Замените стимуляторы на топливо.</strong> Кофеин, никотин и сахар не дают энергии - они берут её в долг у нервной системы под грабительский процент. Наладьте базовое регулярное питание и проверьте, нет ли дефицитов.</li>
-      <li><strong>Дайте телу покой (или посильную нагрузку).</strong> Если вы физически вымотаны - просто полежите, снимите нагрузку, откажитесь от «геройских» тренировок. Если же тело затекло от сидячего образа жизни - добавьте базовую ходьбу.</li>
-    </ul>
-    <p class="transition-note"><em>Как только тело перестало «барахлить», переходите к Шагу 2.</em></p>
+      <!-- Уровень 1 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="16" height="10" rx="2"/>
+              <line x1="22" y1="11" x2="22" y2="13"/>
+              <line x1="6" y1="10" x2="6" y2="14"/>
+            </svg>
+          </div>
+          <h3>Уровень 1. «Севшая батарейка» (Физическое истощение)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: физиологические потребности.</em></p>
+        <p>Вы просыпаетесь уже уставшим. Спите урывками, живёте на кофе, сладком и перекусах, в голове постоянный «туман», тело ощущается тяжёлым, а мелкие трудности вызывают вспышки раздражения. Даже после выходных или отпуска чувство бодрости не возвращается.</p>
+        <div class="start-callout" style="--accent: var(--red);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-1">Шагу 1</a></strong>.
+        </div>
+      </article>
 
-    <hr>
+      <!-- Уровень 2 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <path d="M12 9l-1.5 4h3L12 17"/>
+            </svg>
+          </div>
+          <h3>Уровень 2. «Режим тревоги и перегруза» (Эмоциональное и умственное выгорание)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: потребность в безопасности и стабильности.</em></p>
+        <p>Физически силы вроде есть, но внутри не утихает фоновая тревога, давление дедлайнов, обязательств или общения с людьми. Уведомления и чужие просьбы вызывают глухую ярость. На простейшие задачи уходит полдня, новая информация «не лезет в голову». Вечером вы пытаетесь разгрузиться в ленте коротких видео, играх или с алкоголем, но наутро чувствуете себя ещё более разбитым.</p>
+        <div class="start-callout" style="--accent: var(--pink);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-2">Шагу 2</a></strong>.
+        </div>
+      </article>
 
-    <h3 id="step-2">Шаг 2. Снимите тревогу и разведите «Отдых» и «Досуг»</h3>
-    <p>Даже если вы выспались, продуктивность блокируется тревогой и перегрузом. Нейробиологические исследования Эми Арнстен (Йельский университет) показывают: даже умеренный неконтролируемый стресс биохимически «отключает» префронтальную кору и передаёт управление древним зонам мозга, отвечающим за бегство, ступор и импульсивные привычки. Жить в хроническом давлении и ждать от себя ясности ума - невозможно.</p>
-    <p>Вторая беда этого уровня - мы разучились отдыхать. В нас зашили вредный миф: <em>«лучший отдых - смена деятельности»</em>. Но смена деятельности ради ярких эмоций (вечеринка, бар, марафон, сериал, лента коротких видео) - это <strong>досуг</strong>. Досуг тратит вашу энергию в обмен на впечатления. <strong>Отдых</strong> - это то, что расслабляет <em>конкретно ту систему, которая была напряжена</em>.</p>
-    <p>Представьте работника на заводе, который меняет тяжёлые детали на станке. Если менять деталь 100 раз за смену с перерывами - он работает качественно и бодро. Если заставить его перекидывать по 3000 деталей в день без пауз - он сломается. Ваш мозг - это тот самый работник, а темы - детали. В когнитивной психологии это описано как <strong>«остаток внимания»</strong> (Софи Леруа, 2009): каждое переключение контекста стоит огромного количества энергии, потому что часть мозга застревает на предыдущей теме. Листая ленту шортсов после работы, вы не отдыхаете - вы заставляете мозг пахать во вторую смену, получая взамен лишь крошечные всплески дешёвого дофамина. Алкоголь же и вовсе не расслабляет, а лишь загоняет нервную систему в долг и «дофаминовую яму» на следующий день.</p>
-    <p><strong>Что делать прямо сейчас:</strong></p>
-    <ul>
-      <li><strong>Закройте утечку безопасности.</strong> Если вы в фоновой тревоге (деньги, неопределённость, завалы), сначала снизьте хаос: выпишите на бумагу, что именно давит, и решите один самый острый бытовой или финансовый вопрос, чтобы почувствовать твёрдую почву под ногами.</li>
-      <li><strong>При эмоциональной усталости (раздражительность, перегруз от людей и KPI):</strong> уберите внешнее давление и раздражители. Выключите рабочие чаты в нерабочее время и в отпуске, побудьте в тишине наедине с собой. Без вас ничего не сгорит - а если и сгорит, это не ваша смена.</li>
-      <li><strong>При умственной усталости («туман» и перегруз информацией):</strong> устройте короткую сенсорную разгрузку <em>без экранов</em> - душ, прогулка, дыхание, спорт, взгляд на воду или котов во дворе. Когда голова слегка прояснится, дайте ей лёгкое, приятное занятие без давления результата (пофотографировать на прогулке всё жёлтое, приготовить что-то простое, порисовать), чтобы вернуть мозгу вкус к спокойному «потоку».</li>
-    </ul>
-    <p class="transition-note"><em>Когда шум в голове стих и силы вернулись, пора разобраться с тем, что тормозит вас изнутри.</em></p>
+      <!-- Уровень 3 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+            </svg>
+          </div>
+          <h3>Уровень 3. «Внутренняя война» (Эмоциональный саботаж и страхи)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: принадлежность, принятие и самооценка.</em></p>
+        <p>Вы выспались и относительно спокойны, но при одной мысли о важном деле внутри возникает отталкивающее сопротивление. Вы вините себя за «лень», часами обдумываете, <em>«как начать идеально и правильно»</em>, боитесь ошибиться или показаться некомпетентным. Либо тонете в сладких фантазиях о будущем успехе, либо бесконечно суетитесь по мелким делам, избегая главного. А если всё же что-то сделали - тут же обесцениваете результат мыслью <em>«давно пора было»</em>.</p>
+        <div class="start-callout" style="--accent: var(--purple);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-3">Шагу 3</a></strong>.
+        </div>
+      </article>
 
-    <hr>
+      <!-- Уровень 4 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6.5" cy="14" r="3.5"/>
+              <circle cx="17.5" cy="14" r="3.5"/>
+              <path d="M10 14h4"/>
+              <path d="M3 13l1.5-5"/>
+              <path d="M21 13l-1.5-5"/>
+            </svg>
+          </div>
+          <h3>Уровень 4. «Ловушка дофамина и розовых очков» (Потеря вкуса к реальности)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: переход от защиты к осознанному выбору.</em></p>
+        <p>Вы не боитесь задач, но реальная работа или учёба кажутся невыносимо пресными на фоне быстрых удовольствий (соцсетей, сериалов, игр). Вам кажется, что «своё дело» должно дарить вечный драйв, а рутина воспринимается как каторга, через которую нужно продраться, чтобы «заработать» право на отдых. Есть ощущение, что настоящая жизнь начнётся когда-то потом - когда вы достигнете большой цели.</p>
+        <div class="start-callout" style="--accent: var(--indigo);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-4">Шагу 4</a></strong>.
+        </div>
+      </article>
 
-    <h3 id="step-3">Шаг 3. Завершите внутреннюю войну</h3>
-    <p>Вы отдохнули, но при попытке взяться за дело вас всё равно будто бьёт по рукам. В обществе это принято называть ленью. Однако исследования психологов Фушии Сируа и Тимоти Пичила доказали: <strong>прокрастинация - это не лень и не проблема тайм-менеджмента, а механизм эмоциональной регуляции</strong>. Мозг просто пытается защитить вас от скрытой боли, страха или стыда, выбирая мгновенное облегчение здесь и сейчас.</p>
-    <p>Откуда берётся эта боль? Психолог Дэвид Маклелланд описал три базовых врождённых мотива человека, которые из-за жёсткого воспитания или негативного опыта блокируются и превращаются в страхи:</p>
-    <ol>
-      <li><strong>Потребность в достижении → страх неудачи.</strong> Рождается перфекционизм и паралич анализа: вы боитесь начать, спрашивая себя <em>«как сделать идеально?»</em>, потому что провал воспринимается как приговор вашей личности.</li>
-      <li><strong>Потребность во влиянии → страх конфликта («синдром удобного человека»).</strong> Если вам в детстве запрещали злиться и говорить «нет», прокрастинация становится тихим бунтом: вы саботируете задачи, чтобы защитить свою свободу.</li>
-      <li><strong>Потребность в причастности → страх отвержения.</strong> Вы пытаетесь через идеальный результат заслужить любовь и одобрение окружающих, из-за чего любая задача вызывает парализующую тревогу.</li>
-    </ol>
-    <p>Из-за этого внутри разворачивается война. <strong>Внутренний критик</strong> хлещет вас кнутом, требуя идеальных результатов и сравнивая с другими. В ответ <strong>Внутренний лентяй</strong> дёргает стоп-кран - и на самом деле он не враг, а <em>спасатель</em>, который не даёт критику загнать вас до срыва. Сюда же добавляются две ловушки: <strong>синдром мечтателя</strong> (мозг получает дофамин от безопасных фантазий об успехе, не рискуя столкнуться с реальностью) и <strong>сценарий Сизифа</strong> (вы вечно заняты мелкой суетой, неосознанно избегая главного действия, потому что успех принесёт новую ответственность).</p>
-    <p><strong>Что делать прямо сейчас:</strong></p>
-    <ul>
-      <li><strong>Перестаньте воевать со своими чувствами - включите Внутреннего взрослого.</strong> Чувства - часть вас, их нельзя «победить». Когда возникает сопротивление, не ругайте себя, а спокойно спросите: <em>«Чего именно я сейчас боюсь? Что вызывает дискомфорт?»</em></li>
-      <li><strong>Отпустите иллюзию «особенности» и идеальности.</strong> Убеждение, что вы должны с первой попытки делать безупречно (или что вы «не такой, как все»), лишь сковывает. Внутри люди устроены одинаково - нас определяют не мысли о себе, а <strong>действия</strong>. Помните правило певца: <em>не так важно, «правильно» ли ты поёшь - пой чувствами</em>. Ошибка - это топливо для эволюции и признак того, что вы попытались. Проигрывает только тот, кто так и не начал.</li>
-      <li><strong>Разрешите себе быть неудобным.</strong> Тренируйтесь спокойно говорить «нет» и отстаивать границы в безопасных мелочах. Когда психика поймёт, что вы умеете открыто защищать свои интересы, ей не придётся саботировать работу ради бунта.</li>
-      <li><strong>Отделите свою ценность от оценок и награждайте себя сейчас.</strong> Чужая реакция не делает вас хуже или лучше. Не ждите грандиозной победы, чтобы похвалить себя или порадовать - закрепляйте саму попытку.</li>
-    </ul>
-    <p class="transition-note"><em>Когда внутренний конфликт утих, остаётся снять последние иллюзии о том, как устроена реальная работа.</em></p>
+      <!-- Уровень 5 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20l6-12 4 8 3-5 5 9H3z"/>
+            </svg>
+          </div>
+          <h3>Уровень 5. «Паралич масштаба и скука» (Срыв старта или потеря интереса)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: познание и развитие.</em></p>
+        <p>Вы трезво смотрите на мир и готовы трудиться, но масштаб цели (освоить профессию, выучить язык, сдать 50 билетов) кажется неподъёмной горой и отбивает желание браться за неё. Или другой вариант: вы бодро стартуете на первом запале, но через пару недель накатывает тяжёлая скука, и рука сама тянется к телефону.</p>
+        <div class="start-callout" style="--accent: var(--sky);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-5">Шагу 5</a></strong>.
+        </div>
+      </article>
 
-    <hr>
+      <!-- Уровень 6 -->
+      <article class="card diag-card">
+        <div class="diag-head">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 2h14"/>
+              <path d="M5 22h14"/>
+              <path d="M7 2v4a5 5 0 0 0 5 5 5 5 0 0 0 5-5V2"/>
+              <path d="M7 22v-4a5 5 0 0 1 5-5 5 5 0 0 1 5 5v4"/>
+            </svg>
+          </div>
+          <h3>Уровень 6. «Холостой разгон» (Усилий много, результата мало)</h3>
+        </div>
+        <p class="maslow-note"><em>Этаж пирамиды Маслоу: самореализация и мастерство.</em></p>
+        <p>Вы уже стабильно учитесь или работаете, иногда по многу часов в день, но отдача слабая: выученное выветривается через пару дней, фокус быстро рассыпается, а движение вперёд держится на натужной дисциплине, а не на лёгком интересе и системе.</p>
+        <div class="start-callout" style="--accent: var(--teal);">
+          <strong>Ваша точка старта:</strong> → переходите к <strong><a href="#step-6">Шагу 6</a></strong>.
+        </div>
+      </article>
+    </section>
 
-    <h3 id="step-4">Шаг 4. Снимите розовые очки и перенастройте дофамин</h3>
-    <p>Даже без страхов действовать тяжело, если вы живёте в искажённой картине мира. Современный маркетинг продал нам две опасные иллюзии:</p>
-    <p><strong>Иллюзия №1: «Найди дело по душе, и мотивация будет вечной».</strong><br>
-    В рекламе профессий и соцсетях показывают только 5% ярких моментов - красивый финал. За кулисами остаётся правда: <strong>90-99% любой, даже самой престижной работы - это рутина</strong>, ошибки, скука и решение однотипных сложностей. На старте любое новое дело приносит дискомфорт от собственной неумелости. Настоящее удовольствие приходит <em>не до</em>, а <em>после</em> - вместе с ростом мастерства. А мастерство строится на скучных ежедневных действиях, как чистка зубов.</p>
-    <p><strong>Иллюзия №2: «Сначала помучаюсь ради пользы, потом заработаю право на удовольствие».</strong><br>
-    Попытка жить в таком «балансе» токсична: мозг начинает воспринимать полезные дела как тюрьму, а быстрый дофамин (ленты, сладкое, игры) - как единственную свободу. При этом мощные стимуляторы притупляют чувствительность системы вознаграждения, и долгосрочные дела на их фоне кажутся «пресной кашей».</p>
-    <p>И наконец, главная ошибка восприятия - <strong>синдром отложенной жизни</strong>. Нам кажется, что часы рутины - это какой-то черновик, который нужно перетерпеть, чтобы потом зажить по-настоящему. Но черновика нет. <em>Смерть - это секунда, а жизнь - это каждая секунда.</em> Маленькие ежедневные шаги и есть сама жизнь, проживаемая здесь и сейчас.</p>
-    <p><strong>Что делать прямо сейчас:</strong></p>
-    <ul>
-      <li><strong>Примите реальность без драмы.</strong> Перестаньте ждать, что процесс всегда будет «вкусным». Разрешите работе быть просто работой, а рутине - нормальной частью пути.</li>
-      <li><strong>Не запрещайте удовольствия - поменяйте порядок.</strong> Жёсткие запреты ведут к срывам. Оставьте себе игры, сериалы или ленту, но введите твёрдое правило последовательности: <strong>сначала важное, потом остальное</strong>.</li>
-      <li><strong>Перенастраивайте рецепторы постепенно.</strong> Не пытайтесь за один день стать «идеальным человеком». Убирайте по одной вредной дофаминовой привычке за раз (например, без телефона в первый час после пробуждения) и <strong>обязательно занимайте освободившееся время долгосрочной задачей</strong>. Мозг пластичен в любом возрасте: через несколько недель он начнёт получать искреннее удовольствие от реального прогресса.</li>
-    </ul>
-    <p class="transition-note"><em>Теперь почва полностью расчищена. Пора переходить к механике лёгкого старта.</em></p>
+    <hr class="section-divider">
 
-    <hr>
+    <!-- ЧАСТЬ 2. ДОРОЖНАЯ КАРТА -->
+    <section id="part-2">
+      <span class="tag">Часть 2. Дорожная карта</span>
+      <h2>Путь от выживания к лёгкому действию</h2>
 
-    <h3 id="step-5">Шаг 5. Запустите действие без силы воли</h3>
-    <p>Почему даже умные, осознанные люди часто проигрывают тем, кого считают «простыми» или не самыми рациональными? Потому что умный склонен думать <strong>семимильными шагами</strong>: он видит всю огромную дистанцию до цели («стать ведущим специалистом за три года»), ужасается объёму и впадает в ступор. А «простой» просто делает кривое, но реальное действие каждый день.</p>
-    <p>Чтобы обмануть сопротивление масштабу и заставить мозг <em>самому хотеть</em> двигаться, используйте четыре механизма:</p>
-    <p><strong>1. Микроусилия и «принцип рекламы».</strong><br>
-    Почему реклама намертво врезается в память? Она воздействует коротко, но регулярно. Примените это к себе: не ломайте жизнь кардинально - делайте микроподходы по <strong>1-5 минут</strong> (можно даже ставить мягкие напоминания на телефон в течение дня). Повторить 5 иностранных слов, написать 10 строк кода, разобрать один абзац теории. Дисциплина - это не героический рывок, а <em>постоянство крошечных шагов</em>.</p>
-    <p><strong>2. Мышление экспериментатора и фиксация результата.</strong><br>
-    Снимите важность с задачи и переведите её из формата <em>«я должен»</em> в формат эксперимента: <strong>«А что будет, если я попробую сделать вот так?»</strong> Эксперимент невозможно провалить - любой исход даёт ценные данные и будит интригу.<br>
-    <strong>Критически важное правило:</strong> завершив дело, <em>остановитесь и посмотрите на результат</em>. Убрались - оглядите комнату; изучили тему - проверьте, что поняли; отдохнули - отметьте, какие эмоции получили. Никогда не обесценивайте сделанное фразой <em>«давно надо было»</em>. Именно осознанная фиксация результата учит мозг: «мои усилия реально меняют мир, хочу ещё».</p>
-    <p><strong>3. Принцип Practice First (Теория информационного пробела).</strong><br>
-    Экономист и психолог Джордж Левенштейн (1994) доказал: искреннее любопытство вспыхивает не тогда, когда вы не знаете ничего, и не при зубрёжке 300 страниц теории «про запас». Оно включается в момент, когда мозг сталкивается с <strong>конкретным пробелом</strong> между тем, что он уже умеет, и тем, чего ему не хватает прямо сейчас. Никто не стал бы читать 5-часовую инструкцию к новой видеоигре до того, как взять в руки геймпад. Переверните порядок: сначала выберите живую задачу (написать простого бота, перевести предложение с иностранного языка), упритесь в конкретную стену незнания - и в этот момент мозг сам жадно впитает нужный кусок теории.</p>
-    <p><strong>4. Компас скуки (Модель MAC Эрин Вестгейт и Тимоти Уилсона, 2018).</strong><br>
-    Если в процессе на вас накатила скука - это не потеря мотивации, а <strong>приборная панель мозга</strong>, сигнализирующая об одной из трёх поломок:</p>
-    <ul>
-      <li><em>Слишком сложно (перегруз)</em> → срочно снизьте порог входа (вместо «выучить 50 билетов» - «найти за 5 минут ответ на один самый любопытный вопрос»).</li>
-      <li><em>Слишком легко (рутина)</em> → поднимите сложность и добавьте вызов (как в игре переключиться с мирного режима на выживание, а в языке - перейти с учебников на живые сериалы).</li>
-      <li><em>Нет смысла (потеря ценности)</em> → свяжите скучную задачу с личной значимой целью (не «зубрить математику ради галочки», а «набрать баллы ради конкретного вуза и свободы») либо смените угол подхода.</li>
-    </ul>
-    <p class="transition-note"><em>Теперь вы в движении. Осталось докрутить технологию, чтобы получать максимальный результат за минимальное время.</em></p>
+      <!-- ШАГ 1 -->
+      <article class="step-section" id="step-1">
+        <div class="step-hero-row">
+          <div>
+            <span class="tag">Шаг 1</span>
+            <h2>Почините биологический фундамент</h2>
+          </div>
+          <div class="step-hero-art" aria-hidden="true">
+            <!-- Ровная векторная иллюстрация: симметричный мозг + провод стык-в-стык с батарейкой -->
+            <svg width="156" height="86" viewBox="0 0 156 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Провод (соединяет основание мозга с нижним разъёмом батареи) -->
+              <path d="M44 55 V68 Q44 76 52 76 H108 Q116 76 116 68 V64" stroke="#6c7280" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <rect x="112" y="62" width="8" height="3.5" rx="1.2" fill="#6c7280"/>
 
-    <hr>
+              <!-- Симметричный векторный мозг -->
+              <g transform="translate(18, 9) scale(2.15)" stroke="#c7cbd6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="#23252d">
+                <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" fill="none"/>
+                <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" fill="none"/>
+                <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" fill="none"/>
+                <path d="M3.477 10.896a4 4 0 0 1 .585-.396" fill="none"/>
+                <path d="M19.938 10.5a4 4 0 0 1 .585.396" fill="none"/>
+                <path d="M6 18a4 4 0 0 1-1.967-.516" fill="none"/>
+                <path d="M19.967 17.484A4 4 0 0 1 18 18" fill="none"/>
+              </g>
 
-    <h3 id="step-6">Шаг 6. Настройте систему лёгкого мастерства</h3>
-    <p>Даже горя энтузиазмом, легко сгореть, если использовать устаревшие методы работы. Психолог Марти Лобделл приводил показательный случай своей знакомой студентки Жанетт: провалив первые экзамены, она взяла волю в кулак и стала зубрить по 6 часов каждый вечер без перерывов - и в итоге завалила всё ещё хуже. Причина проста: при непрерывной пассивной работе концентрация и усвоение резко падают уже через <strong>20-30 минут</strong>. Всё, что происходит дальше, - это пустая трата времени и выжигание нервов.</p>
-    <p><strong>Четыре инструмента, которые ускоряют прогресс в разы:</strong></p>
-    <ol>
-      <li><strong>Короткие фокусированные блоки.</strong> Работайте и учитесь сессиями по <strong>25-30 минут</strong> полной включённости, затем обязательно делайте <strong>5-минутный настоящий перерыв</strong> (встать, пройтись, выпить воды - <em>не открывая соцсети</em>) и в конце серии давайте себе маленькую приятную награду. Три-четыре свежих получасовых блока дают больше реального результата, чем шесть часов «зомби-зубрёжки».</li>
-      <li><strong>Якорь гиперфокуса («Учебная лампа»).</strong> Мозг жёстко связывает состояние с контекстом: кровать - сон, диван - отдых. В знаменитом эксперименте в Гавайском университете (который популяризировал Лобделл) студентам дали простое правило: завести обычную настольную лампу и включать её <strong>исключительно в моменты глубокой учёбы</strong>. Нужно ответить на сообщение, поесть или полистать телефон - вы обязаны выключить лампу и отойти от стола. Уже через 1-2 недели срабатывает условный рефлекс Павлова: щелчок выключателя мгновенно гасит лишний шум и переводит мозг в рабочий поток.</li>
-      <li><strong>Принцип «библиотекаря памяти» (кладите знания на нужную полку).</strong> Пассивное перечитывание создаёт лишь иллюзию знания: информация забывается не из-за «плохой памяти», а потому что брошена в голову без контекста - как телефон, оставленный не на месте. Если зубрить теорию, глядя на дождь за окном, она привяжется к скуке, а не к работе. Чтобы мозг положил знание на правильную полку и легко достал его в нужный момент, пропустите его через логику и практику: перескажите своими словами, поспорьте с темой, придумайте аналогию или смоделируйте реальную ситуацию (например, вместо зубрёжки дат об осадах - прикиньте, как бы вы сами построили крепость, чтобы её не взяли).</li>
-      <li><strong>ИИ как личный наставник.</strong> Используйте бесплатные нейросети не как «решебник» (списывание только ослабляет мышление), а как спарринг-партнёра для вашего «библиотекаря памяти»: просите их объяснять сложные темы простыми аналогиями, составлять план практики, спорить с вами и жёстко гонять по прикладным вопросам.</li>
-    </ol>
+              <!-- Заряжающаяся батарея -->
+              <g style="filter: drop-shadow(0 0 9px rgba(34,197,94,0.42));">
+                <rect x="99" y="14" width="34" height="48" rx="6" fill="rgba(34,197,94,0.16)" stroke="#22c55e" stroke-width="2"/>
+                <rect x="110" y="9" width="12" height="5" rx="2" fill="#22c55e"/>
+                <path d="M118 25 L109 39 H116 L114 51 L123 37 H116 L118 25 Z" fill="#4ade80"/>
+              </g>
+            </svg>
+          </div>
+        </div>
 
-    <hr>
+        <p>Прежде чем требовать от себя подвигов, примите простой факт: человек бессилен против биологии. Префронтальная кора мозга - наш «командный центр», отвечающий за внимание, планирование и самоконтроль, - крайне прожорлива к ресурсам и первой отключается при нехватке сна и переутомлении. Пока тело истощено, пытаться раскачать мотивацию бесполезно.</p>
 
-    <h3>Вся система в 6 строках (шпаргалка)</h3>
-    <ol>
-      <li><strong>Тело разбито?</strong> → Сначала сон, еда и физическое восстановление.</li>
-      <li><strong>Тревога, злость или «каша в голове»?</strong> → Уберите давление, замените экранный «досуг» на целевой отдых.</li>
-      <li><strong>Внутренний ступор и самокритика?</strong> → Помирите критика со «спасателем-лентяем», разрешите себе ошибки и здоровое «нет».</li>
-      <li><strong>Всё кажется пресным и серым?</strong> → Примите 90% рутины, поставьте важное <em>до</em> удовольствий, проживайте каждый шаг как саму жизнь.</li>
-      <li><strong>Пугает масштаб или накатывает скука?</strong> → Микрошаги по 5 минут, формат эксперимента с фиксацией результата, реальная практика и настройка сложности/смысла.</li>
-      <li><strong>Учитесь много, а толку мало?</strong> → Спринты по 25-30 минут + «учебная лампа» + привязка знаний к контексту через логику и ИИ-репетитор.</li>
-    </ol>
+        <p><strong>Что делать прямо сейчас:</strong></p>
 
-    <p class="back-to-top"><a href="#top">↑ Вернуться в начало</a></p>
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Верните нормальный сон.</h4>
+            <p>Сон - это не «потерянное время», а главный этап восстановления и перезаписи информации в долговременную память. Пока вы спите по 4-5 часов, любая учёба и работа идут впустую.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Замените стимуляторы на топливо.</h4>
+            <p>Кофеин, никотин и сахар не дают энергии - они берут её в долг у нервной системы под грабительский процент. Наладьте базовое регулярное питание и проверьте, нет ли дефицитов.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13" cy="4" r="2"/>
+              <path d="M10 21l2-6 3 2v4"/>
+              <path d="M9 12l2-4 4 2 2-2"/>
+              <path d="M7 16l3-3"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Дайте телу покой (или посильную нагрузку).</h4>
+            <p>Если вы физически вымотаны - просто полежите, снимите нагрузку, откажитесь от «геройских» тренировок. Если же тело затекло от сидячего образа жизни - добавьте базовую ходьбу.</p>
+          </div>
+        </div>
+
+        <p class="transition-note">Как только тело перестало «барахлить», переходите к Шагу 2.</p>
+      </article>
+
+      <hr class="section-divider">
+
+      <!-- ШАГ 2 -->
+      <article class="step-section" id="step-2">
+        <span class="tag">Шаг 2</span>
+        <h2>Снимите тревогу и разведите «Отдых» и «Досуг»</h2>
+
+        <p>Даже если вы выспались, продуктивность блокируется тревогой и перегрузом. Нейробиологические исследования Эми Арнстен (Йельский университет) показывают: даже умеренный неконтролируемый стресс биохимически «отключает» префронтальную кору и передаёт управление древним зонам мозга, отвечающим за бегство, ступор и импульсивные привычки. Жить в хроническом давлении и ждать от себя ясности ума - невозможно.</p>
+
+        <p>Вторая беда этого уровня - мы разучились отдыхать. В нас зашили вредный миф: <em>«лучший отдых - смена деятельности»</em>. Но смена деятельности ради ярких эмоций (вечеринка, бар, марафон, сериал, лента коротких видео) - это <strong>досуг</strong>. Досуг тратит вашу энергию в обмен на впечатления. <strong>Отдых</strong> - это то, что расслабляет <em>конкретно ту систему, которая была напряжена</em>.</p>
+
+        <!-- Сравнение ДОСУГ ≠ ОТДЫХ -->
+        <div class="compare-vs">
+          <div class="vs-box leisure">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="14" height="10" rx="2"/>
+              <line x1="6" y1="18" x2="12" y2="18"/>
+              <path d="M19 8v8a2 2 0 0 1-2 2h-1"/>
+              <path d="M18 8h4l-1 4h-2"/>
+            </svg>
+            <div class="vs-title">ДОСУГ</div>
+            <div class="vs-sub">тратит энергию ради эмоций и впечатлений</div>
+          </div>
+          <div class="vs-symbol">≠</div>
+          <div class="vs-box rest">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <div class="vs-title">ОТДЫХ</div>
+            <div class="vs-sub">расслабляет именно то, что было напряжено</div>
+          </div>
+        </div>
+
+        <!-- Метафора станка: ровные симметричные шестерёнки -->
+        <div class="visual-pair">
+          <div class="visual-panel">
+            <svg width="78" height="78" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(40,40)">
+                <use href="#clean-gear" fill="#252831" stroke="#a1a6b3" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="0" cy="0" r="9.5" fill="#161618" stroke="#2dd4bf" stroke-width="2.2"/>
+              </g>
+            </svg>
+            <div class="visual-caption">100 переключений:<br>качественная работа</div>
+          </div>
+
+          <div class="visual-panel">
+            <svg width="108" height="78" viewBox="0 0 112 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 9px rgba(244,63,94,0.32));">
+              <!-- Главная перегретая шестерня -->
+              <g transform="translate(48,48) scale(0.84) rotate(12)">
+                <use href="#clean-gear" fill="rgba(244,63,94,0.16)" stroke="#f43f5e" stroke-width="2.3" stroke-linejoin="round"/>
+                <circle cx="0" cy="0" r="9" fill="#161618" stroke="#f59e0b" stroke-width="2.2"/>
+              </g>
+              <!-- Правая верхняя шестерня -->
+              <g transform="translate(80,27) scale(0.56) rotate(32)">
+                <use href="#clean-gear" fill="rgba(245,158,11,0.16)" stroke="#f59e0b" stroke-width="2.8" stroke-linejoin="round"/>
+                <circle cx="0" cy="0" r="8.5" fill="#161618" stroke="#f59e0b" stroke-width="2.5"/>
+              </g>
+              <!-- Левая верхняя шестерня -->
+              <g transform="translate(22,27) scale(0.46) rotate(22)">
+                <use href="#clean-gear" fill="rgba(244,63,94,0.14)" stroke="#fb7185" stroke-width="3.2" stroke-linejoin="round"/>
+                <circle cx="0" cy="0" r="8" fill="#161618" stroke="#fb7185" stroke-width="2.8"/>
+              </g>
+              <!-- Искры и пар перегрева -->
+              <path d="M44 10 c2-2.5 2-4.5 0-7 M51 12 c2-2.5 2-4.5 0-7" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M90 50 l-3 6 h4.5 l-2.5 6" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M16 54 l-2.5 5 h4 l-2 5" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="visual-caption">3000 переключений:<br>перегрев и поломка</div>
+          </div>
+        </div>
+
+        <p>Представьте работника на заводе, который меняет тяжёлые детали на станке. Если менять деталь 100 раз за смену с перерывами - он работает качественно и бодро. Если заставить его перекидывать по 3000 деталей в день без пауз - он сломается. Ваш мозг - это тот самый работник, а темы - детали. В когнитивной психологии это описано как <strong>«остаток внимания»</strong> (Софи Леруа, 2009): каждое переключение контекста стоит огромного количества энергии, потому что часть мозга застревает на предыдущей теме. Листая ленту шортсов после работы, вы не отдыхаете - вы заставляете мозг пахать во вторую смену, получая взамен лишь крошечные всплески дешёвого дофамина. Алкоголь же и вовсе не расслабляет, а лишь загоняет нервную систему в долг и «дофаминовую яму» на следующий день.</p>
+
+        <p><strong>Что делать прямо сейчас:</strong></p>
+
+        <div class="card item-card accent-left" style="--accent: var(--orange);">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Закройте утечку безопасности.</h4>
+            <p>Если вы в фоновой тревоге (деньги, неопределённость, завалы), сначала снизьте хаос: выпишите на бумагу, что именно давит, и решите один самый острый бытовой или финансовый вопрос, чтобы почувствовать твёрдую почву под ногами.</p>
+          </div>
+        </div>
+
+        <div class="card item-card accent-left" style="--accent: var(--purple);">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              <path d="M18.63 13A17.89 17.89 0 0 1 18 8"/>
+              <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/>
+              <path d="M18 8a6 6 0 0 0-9.33-5"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </div>
+          <div>
+            <h4>При эмоциональной усталости (раздражительность, перегруз от людей и KPI):</h4>
+            <p>уберите внешнее давление и раздражители. Выключите рабочие чаты в нерабочее время и в отпуске, побудьте в тишине наедине с собой. Без вас ничего не сгорит - а если и сгорит, это не ваша смена.</p>
+          </div>
+        </div>
+
+        <div class="card item-card accent-left" style="--accent: var(--teal);">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"/>
+              <line x1="12" y1="18" x2="12" y2="22"/>
+            </svg>
+          </div>
+          <div>
+            <h4>При умственной усталости («туман» и перегруз информацией):</h4>
+            <p>устройте короткую сенсорную разгрузку <em>без экранов</em> - душ, прогулка, дыхание, спорт, взгляд на воду или котов во дворе. Когда голова слегка прояснится, дайте ей лёгкое, приятное занятие без давления результата (пофотографировать на прогулке всё жёлтое, приготовить что-то простое, порисовать), чтобы вернуть мозгу вкус к спокойному «потоку».</p>
+          </div>
+        </div>
+
+        <p class="transition-note">Когда шум в голове стих и силы вернулись, пора разобраться с тем, что тормозит вас изнутри.</p>
+      </article>
+
+      <hr class="section-divider">
+
+      <!-- ШАГ 3 -->
+      <article class="step-section" id="step-3">
+        <span class="tag">Шаг 3</span>
+        <h2>Завершите внутреннюю войну</h2>
+
+        <p>Вы отдохнули, но при попытке взяться за дело вас всё равно будто бьёт по рукам. В обществе это принято называть ленью. Однако исследования психологов Фушии Сируа и Тимоти Пичила доказали: <strong>прокрастинация - это не лень и не проблема тайм-менеджмента, а механизм эмоциональной регуляции</strong>. Мозг просто пытается защитить вас от скрытой боли, страха или стыда, выбирая мгновенное облегчение здесь и сейчас.</p>
+
+        <p>Откуда берётся эта боль? Психолог Дэвид Маклелланд описал три базовых врождённых мотива человека, которые из-за жёсткого воспитания или негативного опыта блокируются и превращаются в страхи:</p>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4d4da" stroke-width="2">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="12" cy="12" r="1.5" fill="#d4d4da"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Потребность в достижении → страх неудачи.</h4>
+            <p>Рождается перфекционизм и паралич анализа: вы боитесь начать, спрашивая себя <em>«как сделать идеально?»</em>, потому что провал воспринимается как приговор вашей личности.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4d4da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 11V6a2 2 0 0 0-4 0v4"/>
+              <path d="M14 10V4a2 2 0 0 0-4 0v6"/>
+              <path d="M10 10V5a2 2 0 0 0-4 0v9"/>
+              <path d="M18 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2a8 8 0 0 1-7-4l-2-4a2 2 0 0 1 3-2l2 2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Потребность во влиянии → страх конфликта («синдром удобного человека»).</h4>
+            <p>Если вам в детстве запрещали злиться и говорить «нет», прокрастинация становится тихим бунтом: вы саботируете задачи, чтобы защитить свою свободу.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4d4da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Потребность в причастности → страх отвержения.</h4>
+            <p>Вы пытаетесь через идеальный результат заслужить любовь и одобрение окружающих, из-за чего любая задача вызывает парализующую тревогу.</p>
+          </div>
+        </div>
+
+        <!-- Схема субличностей -->
+        <div class="tri-diagram" aria-label="Схема Внутренний взрослый, Критик и Лентяй">
+          <div class="tri-node tri-adult">
+            <div class="tri-node-title">Внутренний взрослый</div>
+            <div class="tri-node-sub">завершает войну и договаривается</div>
+          </div>
+
+          <svg class="tri-connectors" viewBox="0 0 420 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="185" y1="2" x2="105" y2="42" stroke="#f43f5e" stroke-width="2" opacity="0.75"/>
+            <line x1="235" y1="2" x2="315" y2="42" stroke="#3b82f6" stroke-width="2" opacity="0.75"/>
+          </svg>
+
+          <div class="tri-bottom">
+            <div class="tri-node tri-critic">
+              <div class="tri-node-title">Внутренний критик</div>
+              <div class="tri-node-sub">требует идеала, хлещет кнутом</div>
+            </div>
+            <div class="tri-swap">↔</div>
+            <div class="tri-node tri-slacker">
+              <div class="tri-node-title">Внутренний лентяй</div>
+              <div class="tri-node-sub">спасатель, дёргает стоп-кран</div>
+            </div>
+          </div>
+        </div>
+
+        <p>Из-за этого внутри разворачивается война. <strong>Внутренний критик</strong> хлещет вас кнутом, требуя идеальных результатов и сравнивая с другими. В ответ <strong>Внутренний лентяй</strong> дёргает стоп-кран - и на самом деле он не враг, а <em>спасатель</em>, который не даёт критику загнать вас до срыва. Сюда же добавляются две ловушки: <strong>синдром мечтателя</strong> (мозг получает дофамин от безопасных фантазий об успехе, не рискуя столкнуться с реальностью) и <strong>сценарий Сизифа</strong> (вы вечно заняты мелкой суетой, неосознанно избегая главного действия, потому что успех принесёт новую ответственность).</p>
+
+        <p><strong>Что делать прямо сейчас:</strong></p>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Перестаньте воевать со своими чувствами - включите Внутреннего взрослого.</h4>
+            <p>Чувства - часть вас, их нельзя «победить». Когда возникает сопротивление, не ругайте себя, а спокойно спросите: <em>«Чего именно я сейчас боюсь? Что вызывает дискомфорт?»</em></p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Отпустите иллюзию «особенности» и идеальности.</h4>
+            <p>Убеждение, что вы должны с первой попытки делать безупречно (или что вы «не такой, как все»), лишь сковывает. Внутри люди устроены одинаково - нас определяют не мысли о себе, а <strong>действия</strong>. Помните правило певца: <em>не так важно, «правильно» ли ты поёшь - пой чувствами</em>. Ошибка - это топливо для эволюции и признак того, что вы попытались. Проигрывает только тот, кто так и не начал.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Разрешите себе быть неудобным.</h4>
+            <p>Тренируйтесь спокойно говорить «нет» и отстаивать границы в безопасных мелочах. Когда психика поймёт, что вы умеете открыто защищать свои интересы, ей не придётся саботировать работу ради бунта.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Отделите свою ценность от оценок и награждайте себя сейчас.</h4>
+            <p>Чужая реакция не делает вас хуже или лучше. Не ждите грандиозной победы, чтобы похвалить себя или порадовать - закрепляйте саму попытку.</p>
+          </div>
+        </div>
+
+        <p class="transition-note">Когда внутренний конфликт утих, остаётся снять последние иллюзии о том, как устроена реальная работа.</p>
+      </article>
+
+      <hr class="section-divider">
+
+      <!-- ШАГ 4 -->
+      <article class="step-section" id="step-4">
+        <span class="tag">Шаг 4</span>
+        <h2>Снимите розовые очки и перенастройте дофамин</h2>
+
+        <p>Даже без страхов действовать тяжело, если вы живёте в искажённой картине мира. Современный маркетинг продал нам две опасные иллюзии:</p>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <!-- Чёткое векторное кольцо 90-99% рутины -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="#454552" stroke-width="3.2"/>
+              <circle cx="12" cy="12" r="8.5" stroke="#2dd4bf" stroke-width="3.2" stroke-dasharray="5.4 53.4" stroke-linecap="round" transform="rotate(-90 12 12)"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Иллюзия №1: «Найди дело по душе, и мотивация будет вечной».</h4>
+            <p>В рекламе профессий и соцсетях показывают только 5% ярких моментов - красивый финал. За кулисами остаётся правда: <strong>90-99% любой, даже самой престижной работы - это рутина</strong>, ошибки, скука и решение однотипных сложностей. На старте любое новое дело приносит дискомфорт от собственной неумелости. Настоящее удовольствие приходит <em>не до</em>, а <em>после</em> - вместе с ростом мастерства. А мастерство строится на скучных ежедневных действиях, как чистка зубов.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="3" x2="12" y2="21"/>
+              <line x1="5" y1="7" x2="19" y2="7"/>
+              <path d="M5 7l-2.5 6h5L5 7z"/>
+              <path d="M19 7l-2.5 6h5L19 7z"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Иллюзия №2: «Сначала помучаюсь ради пользы, потом заработаю право на удовольствие».</h4>
+            <p>Попытка жить в таком «балансе» токсична: мозг начинает воспринимать полезные дела как тюрьму, а быстрый дофамин (ленты, сладкое, игры) - как единственную свободу. При этом мощные стимуляторы притупляют чувствительность системы вознаграждения, и долгосрочные дела на их фоне кажутся «пресной кашей».</p>
+          </div>
+        </div>
+
+        <div class="quote-box">
+          <p>И наконец, главная ошибка восприятия - <strong>синдром отложенной жизни</strong>. Нам кажется, что часы рутины - это какой-то черновик, который нужно перетерпеть, чтобы потом зажить по-настоящему. Но черновика нет. <em>Смерть - это секунда, а жизнь - это каждая секунда.</em> Маленькие ежедневные шаги и есть сама жизнь, проживаемая здесь и сейчас.</p>
+        </div>
+
+        <div class="order-strip">
+          <div class="order-row">
+            <span>1. Важное дело</span>
+            <span style="color: var(--teal);">→</span>
+            <span>2. Отдых и удовольствия</span>
+          </div>
+          <div class="order-sub">Без жёстких запретов, просто верный порядок</div>
+        </div>
+
+        <p><strong>Что делать прямо сейчас:</strong></p>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6.5" cy="14" r="3.5"/>
+              <circle cx="17.5" cy="14" r="3.5"/>
+              <path d="M10 14h4"/>
+              <path d="M3 13l1.5-5"/>
+              <path d="M21 13l-1.5-5"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Примите реальность без драмы.</h4>
+            <p>Перестаньте ждать, что процесс всегда будет «вкусным». Разрешите работе быть просто работой, а рутине - нормальной частью пути.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"/>
+              <line x1="3" y1="5" x2="21" y2="5"/>
+              <polyline points="7 23 3 19 7 15"/>
+              <line x1="21" y1="19" x2="3" y2="19"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Не запрещайте удовольствия - поменяйте порядок.</h4>
+            <p>Жёсткие запреты ведут к срывам. Оставьте себе игры, сериалы или ленту, но введите твёрдое правило последовательности: <strong>сначала важное, потом остальное</strong>.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="6" x2="20" y2="6"/>
+              <circle cx="9" cy="6" r="2" fill="#161618"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <circle cx="15" cy="12" r="2" fill="#161618"/>
+              <line x1="4" y1="18" x2="20" y2="18"/>
+              <circle cx="11" cy="18" r="2" fill="#161618"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Перенастраивайте рецепторы постепенно.</h4>
+            <p>Не пытайтесь за один день стать «идеальным человеком». Убирайте по одной вредной дофаминовой привычке за раз (например, без телефона в первый час после пробуждения) и <strong>обязательно занимайте освободившееся время долгосрочной задачей</strong>. Мозг пластичен в любом возрасте: через несколько недель он начнёт получать искреннее удовольствие от реального прогресса.</p>
+          </div>
+        </div>
+
+        <p class="transition-note">Теперь почва полностью расчищена. Пора переходить к механике лёгкого старта.</p>
+      </article>
+
+      <hr class="section-divider">
+
+      <!-- ШАГ 5 -->
+      <article class="step-section" id="step-5">
+        <span class="tag">Шаг 5</span>
+        <h2>Запустите действие без силы воли</h2>
+
+        <p>Почему даже умные, осознанные люди часто проигрывают тем, кого считают «простыми» или не самыми рациональными? Потому что умный склонен думать <strong>семимильными шагами</strong>: он видит всю огромную дистанцию до цели («стать ведущим специалистом за три года»), ужасается объёму и впадает в ступор. А «простой» просто делает кривое, но реальное действие каждый день.</p>
+        <p>Чтобы обмануть сопротивление масштабу и заставить мозг <em>самому хотеть</em> двигаться, используйте четыре механизма:</p>
+
+        <!-- Сравнение: резкий рывок -> спад vs микрошаги -> рост вверх -->
+        <div class="visual-pair">
+          <div class="visual-panel">
+            <svg width="176" height="84" viewBox="0 0 176 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Базовая линия -->
+              <line x1="14" y1="74" x2="162" y2="74" stroke="#2c2c35" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Заливка под кривой рывка и спада -->
+              <path d="M18 74 C32 42, 44 20, 66 20 C84 20, 96 24, 152 62 L152 74 Z" fill="rgba(244,63,94,0.12)"/>
+              <!-- Кривая рывка вверх и падения вниз -->
+              <path d="M18 74 C32 42, 44 20, 66 20 C84 20, 96 24, 152 62" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Стрелка спада -->
+              <path d="M142 62 L153 63 L149 52" stroke="#f43f5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="visual-caption muted">Семимильный шаг → выгорание и спад</div>
+          </div>
+
+          <div class="visual-panel">
+            <svg width="176" height="84" viewBox="0 0 176 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Базовая линия -->
+              <line x1="14" y1="74" x2="162" y2="74" stroke="#2c2c35" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- Заливка ступенек -->
+              <path d="M22 74 V61 H52 V48 H84 V35 H116 V22 H152 V74 Z" fill="rgba(45,212,191,0.12)"/>
+              <!-- Контур ступенек -->
+              <path d="M22 74 V61 H52 V48 H84 V35 H116 V22 H152" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Стрелка стабильного роста вверх -->
+              <path d="M62 34 L112 10" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" style="filter: drop-shadow(0 0 6px rgba(45,212,191,0.5));"/>
+              <path d="M102 8 L113 9.5 L108 19" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="visual-caption">Микрошаги по 1-5 минут → прогресс</div>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d4d4da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l2.5 1.5"/>
+              <path d="M9 2h6"/>
+            </svg>
+          </div>
+          <div>
+            <h4>1. Микроусилия и «принцип рекламы».</h4>
+            <p>Почему реклама намертво врезается в память? Она воздействует коротко, но регулярно. Примените это к себе: не ломайте жизнь кардинально - делайте микроподходы по <strong>1-5 минут</strong> (можно даже ставить мягкие напоминания на телефон в течение дня). Повторить 5 иностранных слов, написать 10 строк кода, разобрать один абзац теории. Дисциплина - это не героический рывок, а <em>постоянство крошечных шагов</em>.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6"/>
+              <path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+              <path d="M7.5 15h9"/>
+            </svg>
+          </div>
+          <div>
+            <h4>2. Мышление экспериментатора и фиксация результата.</h4>
+            <p>Снимите важность с задачи и переведите её из формата <em>«я должен»</em> в формат эксперимента: <strong>«А что будет, если я попробую сделать вот так?»</strong> Эксперимент невозможно провалить - любой исход даёт ценные данные и будит интригу.</p>
+            <p><strong>Критически важное правило:</strong> завершив дело, <em>остановитесь и посмотрите на результат</em>. Убрались - оглядите комнату; изучили тему - проверьте, что поняли; отдохнули - отметьте, какие эмоции получили. Никогда не обесценивайте сделанное фразой <em>«давно надо было»</em>. Именно осознанная фиксация результата учит мозг: «мои усилия реально меняют мир, хочу ещё».</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="4"/>
+              <line x1="6" y1="12" x2="10" y2="12"/>
+              <line x1="8" y1="10" x2="8" y2="14"/>
+              <circle cx="15.5" cy="11" r="1" fill="#a855f7"/>
+              <circle cx="17.5" cy="13" r="1" fill="#a855f7"/>
+            </svg>
+          </div>
+          <div>
+            <h4>3. Принцип Practice First (Теория информационного пробела).</h4>
+            <p>Экономист и психолог Джордж Левенштейн (1994) доказал: искреннее любопытство вспыхивает не тогда, когда вы не знаете ничего, и не при зубрёжке 300 страниц теории «про запас». Оно включается в момент, когда мозг сталкивается с <strong>конкретным пробелом</strong> между тем, что он уже умеет, и тем, чего ему не хватает прямо сейчас. Никто не стал бы читать 5-часовую инструкцию к новой видеоигре до того, как взять в руки геймпад. Переверните порядок: сначала выберите живую задачу (написать простого бота, перевести предложение с иностранного языка), упритесь в конкретную стену незнания - и в этот момент мозг сам жадно впитает нужный кусок теории.</p>
+          </div>
+        </div>
+
+        <!-- Компас скуки + приборная панель SVG -->
+        <div class="card">
+          <h4>4. Компас скуки (Модель MAC Эрин Вестгейт и Тимоти Уилсона, 2018).</h4>
+          <p>Если в процессе на вас накатила скука - это не потеря мотивации, а <strong>приборная панель мозга</strong>, сигнализирующая об одной из трёх поломок:</p>
+
+          <div class="dashboard-wrap" aria-label="Приборная панель компаса скуки: Перегруз, Рутина, Нет цели">
+            <svg class="dashboard-svg" viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 138 C30 56, 110 14, 230 14 C350 14, 430 56, 438 138 C439 146, 432 150, 424 150 L36 150 C28 150, 21 146, 22 138 Z" fill="#18181c" stroke="#363640" stroke-width="2"/>
+
+              <!-- Левый датчик: Перегруз -->
+              <g style="filter: drop-shadow(0 0 6px rgba(244,63,94,0.35));">
+                <circle cx="104" cy="92" r="42" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="2"/>
+                <path d="M74 106 A34 34 0 1 1 134 106" stroke="#f43f5e" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <line x1="104" y1="92" x2="128" y2="76" stroke="#fb7185" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="104" cy="92" r="4.5" fill="#fb7185"/>
+                <text x="104" y="122" text-anchor="middle" fill="#f5f5f7" font-size="11.5" font-weight="600" font-family="inherit">Перегруз</text>
+              </g>
+
+              <!-- Центральный датчик: Рутина -->
+              <g style="filter: drop-shadow(0 0 7px rgba(59,130,246,0.38));">
+                <circle cx="230" cy="76" r="46" fill="rgba(59,130,246,0.09)" stroke="#3b82f6" stroke-width="2.2"/>
+                <path d="M196 92 A38 38 0 1 1 264 92" stroke="#3b82f6" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <line x1="230" y1="76" x2="246" y2="54" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="230" cy="76" r="5" fill="#60a5fa"/>
+                <text x="230" y="108" text-anchor="middle" fill="#f5f5f7" font-size="12" font-weight="600" font-family="inherit">Рутина</text>
+              </g>
+
+              <!-- Правый датчик: Нет цели -->
+              <g style="filter: drop-shadow(0 0 6px rgba(245,158,11,0.35));">
+                <circle cx="356" cy="92" r="42" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="2"/>
+                <path d="M326 106 A34 34 0 1 1 386 106" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>
+                <line x1="356" y1="92" x2="332" y2="76" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="356" cy="92" r="4.5" fill="#fbbf24"/>
+                <text x="356" y="122" text-anchor="middle" fill="#f5f5f7" font-size="11.5" font-weight="600" font-family="inherit">Нет цели</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="dot-row" style="margin-bottom: 12px;">
+            <span class="status-dot" style="background: var(--red);"></span>
+            <p><strong>Слишком сложно (перегруз)</strong> → срочно снизьте порог входа (вместо «выучить 50 билетов» - «найти за 5 минут ответ на один самый любопытный вопрос»).</p>
+          </div>
+
+          <div class="dot-row" style="margin-bottom: 12px;">
+            <span class="status-dot" style="background: var(--blue);"></span>
+            <p><strong>Слишком легко (рутина)</strong> → поднимите сложность и добавьте вызов (как в игре переключиться с мирного режима на выживание, а в языке - перейти с учебников на живые сериалы).</p>
+          </div>
+
+          <div class="dot-row">
+            <span class="status-dot" style="background: var(--orange);"></span>
+            <p><strong>Нет смысла (потеря ценности)</strong> → свяжите скучную задачу с личной значимой целью (не «зубрить математику ради галочки», а «набрать баллы ради конкретного вуза и свободы») либо смените угол подхода.</p>
+          </div>
+        </div>
+
+        <p class="transition-note">Теперь вы в движении. Осталось докрутить технологию, чтобы получать максимальный результат за минимальное время.</p>
+      </article>
+
+      <hr class="section-divider">
+
+      <!-- ШАГ 6 -->
+      <article class="step-section" id="step-6">
+        <span class="tag">Шаг 6</span>
+        <h2>Настройте систему лёгкого мастерства</h2>
+
+        <p>Даже горя энтузиазмом, легко сгореть, если использовать устаревшие методы работы. Психолог Марти Лобделл приводил показательный случай своей знакомой студентки Жанетт: провалив первые экзамены, она взяла волю в кулак и стала зубрить по 6 часов каждый вечер без перерывов - и в итоге завалила всё ещё хуже. Причина проста: при непрерывной пассивной работе концентрация и усвоение резко падают уже через <strong>20-30 минут</strong>. Всё, что происходит дальше, - это пустая трата времени и выжигание нервов.</p>
+
+        <p><strong>Четыре инструмента, которые ускоряют прогресс в разы:</strong></p>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"/>
+              <path d="M12 9v4l3 2"/>
+              <path d="M10 2h4"/>
+              <path d="M18 5l2 2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>1. Короткие фокусированные блоки.</h4>
+            <p>Работайте и учитесь сессиями по <strong>25-30 минут</strong> полной включённости, затем обязательно делайте <strong>5-минутный настоящий перерыв</strong> (встать, пройтись, выпить воды - <em>не открывая соцсети</em>) и в конце серии давайте себе маленькую приятную награду. Три-четыре свежих получасовых блока дают больше реального результата, чем шесть часов «зомби-зубрёжки».</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <!-- Чёткая минималистичная настольная лампа с лучами света -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Подставка и шарнирная ножка -->
+              <path d="M4 21 H13" stroke="#b8bcc8" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8.5 21 L5 13.5 L11 6.5" stroke="#b8bcc8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5" cy="13.5" r="1.4" fill="#b8bcc8"/>
+              <!-- Плафон лампы -->
+              <path d="M10.5 6 L14 4 L18.5 9.5 L13.5 12 Z" fill="rgba(250,204,21,0.22)" stroke="#facc15" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Аккуратные лучи света -->
+              <line x1="15" y1="14.5" x2="15" y2="17.5" stroke="#facc15" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="17.5" y1="13.5" x2="19.5" y2="16.5" stroke="#facc15" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="19.5" y1="11.5" x2="22" y2="13.5" stroke="#facc15" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h4>2. Якорь гиперфокуса («Учебная лампа»).</h4>
+            <p>Мозг жёстко связывает состояние с контекстом: кровать - сон, диван - отдых. В знаменитом эксперименте в Гавайском университете (который популяризировал Лобделл) студентам дали простое правило: завести обычную настольную лампу и включать её <strong>исключительно в моменты глубокой учёбы</strong>. Нужно ответить на сообщение, поесть или полистать телефон - вы обязаны выключить лампу и отойти от стола. Уже через 1-2 недели срабатывает условный рефлекс Павлова: щелчок выключателя мгновенно гасит лишний шум и переводит мозг в рабочий поток.</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="9" y1="7" x2="16" y2="7"/>
+              <line x1="9" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <div>
+            <h4>3. Принцип «библиотекаря памяти» (кладите знания на нужную полку).</h4>
+            <p>Пассивное перечитывание создаёт лишь иллюзию знания: информация забывается не из-за «плохой памяти», а потому что брошена в голову без контекста - как телефон, оставленный не на месте. Если зубрить теорию, глядя на дождь за окном, она привяжется к скуке, а не к работе.</p>
+            <p>Чтобы мозг положил знание на правильную полку и легко достал его в нужный момент, пропустите его через логику и практику: перескажите своими словами, поспорьте с темой, придумайте аналогию или смоделируйте реальную ситуацию (например, вместо зубрёжки дат об осадах - прикиньте, как бы вы сами построили крепость, чтобы её не взяли).</p>
+          </div>
+        </div>
+
+        <div class="card item-card">
+          <div class="icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h9"/>
+              <path d="M18 3l1.2 2.8L22 7l-2.8 1.2L18 11l-1.2-2.8L14 7l2.8-1.2L18 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>4. ИИ как личный наставник.</h4>
+            <p>Используйте бесплатные нейросети не как «решебник» (списывание только ослабляет мышление), а как спарринг-партнёра для вашего «библиотекаря памяти»: просите их объяснять сложные темы простыми аналогиями, составлять план практики, спорить с вами и жёстко гонять по прикладным вопросам.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- ШПАРГАЛКА / ИТОГ -->
+    <section>
+      <span class="tag">Итог • Шпаргалка</span>
+      <h2>Вся система в 6 строках</h2>
+
+      <div class="summary-list">
+        <div class="summary-row">
+          <div class="badge-num b1">1</div>
+          <div><strong>Тело разбито?</strong> → Сначала сон, еда и физическое восстановление.</div>
+        </div>
+        <div class="summary-row">
+          <div class="badge-num b2">2</div>
+          <div><strong>Тревога, злость или «каша в голове»?</strong> → Уберите давление, замените экранный «досуг» на целевой отдых.</div>
+        </div>
+        <div class="summary-row">
+          <div class="badge-num b3">3</div>
+          <div><strong>Внутренний ступор и самокритика?</strong> → Помирите критика со «спасателем-лентяем», разрешите себе ошибки и здоровое «нет».</div>
+        </div>
+        <div class="summary-row">
+          <div class="badge-num b4">4</div>
+          <div><strong>Всё кажется пресным и серым?</strong> → Примите 90% рутины, поставьте важное <em>до</em> удовольствий, проживайте каждый шаг как саму жизнь.</div>
+        </div>
+        <div class="summary-row">
+          <div class="badge-num b5">5</div>
+          <div><strong>Пугает масштаб или накатывает скука?</strong> → Микрошаги по 5 минут, формат эксперимента с фиксацией результата, реальная практика и настройка сложности/смысла.</div>
+        </div>
+        <div class="summary-row">
+          <div class="badge-num b6">6</div>
+          <div><strong>Учитесь много, а толку мало?</strong> → Спринты по 25-30 минут + «учебная лампа» + привязка знаний к контексту через логику и ИИ-репетитор.</div>
+        </div>
+      </div>
+
+      <div class="save-card">
+        <div class="icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <p><strong>Сохраните эту страницу в закладки</strong> как аптечку на день, когда снова пропадут силы или захочется всё отложить.</p>
+      </div>
+
+      <p class="back-to-top"><a href="#top">↑ Вернуться в начало</a></p>
+    </section>
+
   </main>
 </body>
 </html>
